@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor Islam - Quran</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.quran-container{
+margin-left:270px;
+padding:30px;
+}
+
+.search-box{
+width:100%;
+padding:15px;
+font-size:18px;
+border:none;
+border-radius:12px;
+margin-bottom:25px;
+outline:none;
+}
+
+.surah-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.surah-card{
+
+background:rgba(255,255,255,.1);
+
+padding:20px;
+
+border-radius:20px;
+
+backdrop-filter:blur(10px);
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+.surah-card:hover{
+transform:translateY(-5px);
+}
+
+.surah-number{
+
+font-size:14px;
+opacity:.8;
+margin-bottom:10px;
+}
+
+.surah-name{
+font-size:24px;
+margin-bottom:10px;
+}
+
+.surah-english{
+font-size:18px;
+opacity:.9;
+}
+
+.reader{
+display:none;
+margin-top:40px;
+}
+
+.reader h2{
+margin-bottom:20px;
+}
+
+.ayah{
+font-size:30px;
+line-height:2;
+text-align:right;
+margin-bottom:25px;
+}
+
+.translation{
+font-size:18px;
+line-height:1.8;
+margin-bottom:20px;
+}
+
+.back-btn{
+
+background:#00cc77;
+
+color:white;
+
+border:none;
+
+padding:12px 20px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+margin-bottom:20px;
+}
+
+.listen-btn{
+
+background:#00cc77;
+
+border:none;
+
+padding:10px 15px;
+
+border-radius:10px;
+
+color:white;
+
+cursor:pointer;
+
+margin-top:15px;
+}
+
+@media(max-width:900px){
+
+.quran-container{
+margin-left:0;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<nav class="sidebar">
+
+<div class="logo">
+☪ Noor Islam
+</div>
+
+<ul>
+<li><a href="index.html">🏠 Home</a></li>
+<li><a href="quran.html">📖 Quran</a></li>
+<li><a href="prayer.html">🕌 Prayer Times</a></li>
+<li><a href="qibla.html">🧭 Qibla</a></li>
+<li><a href="hadith.html">📚 Hadith</a></li>
+<li><a href="duas.html">🤲 Duas</a></li>
+<li><a href="tasbih.html">📿 Tasbih</a></li>
+<li><a href="names.html">✨ 99 Names</a></li>
+<li><a href="zakat.html">💰 Zakat</a></li>
+</ul>
+
+</nav>
+
+<div class="quran-container">
+
+<h1>📖 Holy Quran</h1>
+
+<br>
+
+<input
+type="text"
+id="search"
+class="search-box"
+placeholder="Search Surah..."
+>
+
+<div id="surahList" class="surah-grid"></div>
+
+<div id="reader" class="reader">
+
+<button class="back-btn" onclick="goBack()">
+⬅ Back
+</button>
+
+<h2 id="surahTitle"></h2>
+
+<audio
+id="audioPlayer"
+controls
+style="width:100%;margin-bottom:25px;">
+</audio>
+
+<div id="ayahContainer"></div>
+
+</div>
+
+</div>
+
+<script src="js/quran.js"></script>
+
+</body>
+</html>

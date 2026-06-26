@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Noor Islam - Hadith Library</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.page{
+    margin-left:280px;
+    padding:40px;
+}
+
+.page h1{
+    margin-bottom:25px;
+}
+
+.toolbar{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.toolbar select,
+.toolbar input{
+
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    min-width:220px;
+
+    background:rgba(255,255,255,.12);
+    color:white;
+
+    backdrop-filter:blur(10px);
+}
+
+.toolbar input::placeholder{
+    color:rgba(255,255,255,.8);
+}
+
+.hadith-card{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    padding:25px;
+
+    border-radius:20px;
+
+    margin-bottom:20px;
+
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.hadith-card h3{
+    color:#00ff99;
+    margin-bottom:15px;
+}
+
+.hadith-card p{
+    line-height:1.8;
+    font-size:17px;
+}
+
+.action-btn{
+
+    margin-top:15px;
+
+    background:#00cc77;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 15px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    margin-right:10px;
+}
+
+.action-btn:hover{
+    transform:translateY(-2px);
+}
+
+.pagination{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-top:30px;
+}
+
+.pagination button{
+
+    background:#00cc77;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+}
+
+#pageNumber{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.loading{
+
+    text-align:center;
+
+    font-size:22px;
+
+    margin-top:50px;
+}
+
+@media(max-width:900px){
+
+    .page{
+        margin-left:0;
+        padding:20px;
+    }
+
+    .toolbar{
+        flex-direction:column;
+    }
+
+    .toolbar select,
+    .toolbar input{
+        width:100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="sidebar">
+
+<div class="logo">
+☪ Noor Islam
+</div>
+
+<ul>
+
+<li><a href="index.html">🏠 Home</a></li>
+<li><a href="quran.html">📖 Quran</a></li>
+<li><a href="prayer.html">🕌 Prayer Times</a></li>
+<li><a href="qibla.html">🧭 Qibla Finder</a></li>
+<li><a href="hadith.html">📚 Hadith</a></li>
+<li><a href="duas.html">🤲 Duas</a></li>
+<li><a href="tasbih.html">📿 Tasbih</a></li>
+<li><a href="names.html">✨ 99 Names</a></li>
+<li><a href="zakat.html">💰 Zakat</a></li>
+
+</ul>
+
+</nav>
+
+<div class="page">
+
+<h1>📚 Hadith Library</h1>
+
+<div class="toolbar">
+
+<select id="collection">
+
+<option value="bukhari">
+Sahih al-Bukhari
+</option>
+
+<option value="muslim">
+Sahih Muslim
+</option>
+
+<option value="abudawud">
+Sunan Abu Dawud
+</option>
+
+<option value="ibnmajah">
+Sunan Ibn Majah
+</option>
+
+<option value="tirmidhi">
+Jami at-Tirmidhi
+</option>
+
+</select>
+
+<input
+type="text"
+id="search"
+placeholder="Search Hadith..."
+>
+
+</div>
+
+<div id="hadithList">
+
+<div class="loading">
+Loading Hadiths...
+</div>
+
+</div>
+
+<div class="pagination">
+
+<button onclick="previousPage()">
+⬅ Previous
+</button>
+
+<span id="pageNumber">
+Page 1
+</span>
+
+<button onclick="nextPage()">
+Next ➡
+</button>
+
+</div>
+
+</div>
+
+<script src="js/hadith.js"></script>
+
+</body>
+</html>

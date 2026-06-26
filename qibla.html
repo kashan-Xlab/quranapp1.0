@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor Islam - Qibla Finder</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.page{
+    margin-left:280px;
+    padding:40px;
+}
+
+.qibla-card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.compass-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:40px 0;
+}
+
+.compass{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    border:8px solid rgba(255,255,255,.2);
+    position:relative;
+    backdrop-filter:blur(15px);
+}
+
+.needle{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:8px;
+    height:120px;
+    background:#00ff99;
+    transform-origin:bottom center;
+    transform:translate(-50%,-100%);
+    border-radius:10px;
+}
+
+.center-dot{
+    width:20px;
+    height:20px;
+    background:#00ff99;
+    border-radius:50%;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+.direction{
+    font-size:40px;
+    color:#00ff99;
+    margin-top:20px;
+}
+
+.location{
+    margin-top:20px;
+    font-size:20px;
+}
+
+.info{
+    font-size:18px;
+    line-height:1.8;
+}
+
+@media(max-width:900px){
+
+.page{
+    margin-left:0;
+    padding:20px;
+}
+
+.compass{
+    width:250px;
+    height:250px;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<nav class="sidebar">
+
+<div class="logo">
+☪ Noor Islam
+</div>
+
+<ul>
+<li><a href="index.html">🏠 Home</a></li>
+<li><a href="quran.html">📖 Quran</a></li>
+<li><a href="prayer.html">🕌 Prayer Times</a></li>
+<li><a href="qibla.html">🧭 Qibla Finder</a></li>
+<li><a href="hadith.html">📚 Hadith</a></li>
+<li><a href="duas.html">🤲 Duas</a></li>
+<li><a href="tasbih.html">📿 Tasbih</a></li>
+<li><a href="names.html">✨ 99 Names</a></li>
+<li><a href="zakat.html">💰 Zakat</a></li>
+</ul>
+
+</nav>
+
+<div class="page">
+
+<h1>🧭 Qibla Finder</h1>
+
+<br>
+
+<div class="qibla-card">
+
+<h2>Direction Towards Kaaba</h2>
+
+<div class="compass-container">
+
+<div class="compass">
+
+<div class="needle" id="needle"></div>
+
+<div class="center-dot"></div>
+
+</div>
+
+</div>
+
+<div id="degrees" class="direction">
+Loading...
+</div>
+
+<div id="location" class="location">
+Detecting location...
+</div>
+
+</div>
+
+<div class="qibla-card">
+
+<h2>Information</h2>
+
+<p class="info">
+Allow location access and rotate your device or use the displayed degree value.
+The compass points toward the Kaaba in Mecca.
+</p>
+
+</div>
+
+</div>
+
+<script src="js/qibla.js"></script>
+
+</body>
+</html>
